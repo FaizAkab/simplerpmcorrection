@@ -81,8 +81,17 @@ const int START_PWM = 85;
 // =====================================================
 const unsigned long CONTROL_INTERVAL_MS = 50;
 
-float KP = 6.0;    // PWM per pulse of position error
-float KI = 2.0;    // PWM per (pulse * second)
+float KP = 4.0;    // PWM per pulse of position error
+float KI = 3.0;    // PWM per (pulse * second)
+float KD = 0.8;    // PWM per (pulse / second): damps the left/right see-saw,
+                   // which was worst when driving backward
+
+// Error rate is measured over this many control ticks (4 x 50 ms = 200 ms),
+// because a 1-pulse step over a single tick would be too noisy.
+const int D_WINDOW = 4;
+long errHistory[D_WINDOW];
+int errHistIdx = 0;
+bool errHistValid = false;
 
 const int MAX_CORRECTION = 60;
 
@@ -179,6 +188,10 @@ uint32_t startCountRight = 0;
 
 long posError = 0;
 float integral = 0;
+
+// Integral term learned per direction and kept between runs:
+// [0] = forward, [1] = backward. Reset only at power-up.
+float learnedTrim[2] = {0, 0};
 int correction = 0;
 
 int outputLeft = 0;
@@ -409,8 +422,11 @@ void beginRun(bool forward, TestMode mode) {
     resetOdoWhenStopped = false;
   }
 
-  integral = 0;
+  // Start from the balance learned for this direction (motors differ
+  // a lot between forward and reverse), not from zero
+  integral = (mode == TEST_NONE) ? learnedTrim[forward ? 0 : 1] : 0;
   correction = 0;
+  errHistValid = false;
   if (!motorRunning) currentPwm = 0;   // ramp (jumps straight to START_PWM)
 
   driveForward = forward;
@@ -568,7 +584,8 @@ void synchronizeMotors() {
   // Sync disabled or encoder fault: both motors get the same PWM (open loop)
   if (!syncEnabled || sensorFault) {
     correction = 0;
-    integral = 0;
+    integral = learnedTrim[motionDir > 0 ? 0 : 1];
+    errHistValid = false;
     setMotor(currentPwm, currentPwm);
     return;
   }
@@ -577,8 +594,18 @@ void synchronizeMotors() {
 
   integral += KI * posError * dt;
   integral = constrain(integral, (float)-MAX_CORRECTION, (float)MAX_CORRECTION);
+  learnedTrim[motionDir > 0 ? 0 : 1] = integral;
 
-  float c = KP * posError + integral;
+  if (!errHistValid) {
+    for (int i = 0; i < D_WINDOW; i++) errHistory[i] = posError;
+    errHistValid = true;
+  }
+  // errHistory[errHistIdx] is the oldest value (D_WINDOW ticks ago)
+  float errRate = (posError - errHistory[errHistIdx]) / (D_WINDOW * dt);
+  errHistory[errHistIdx] = posError;
+  errHistIdx = (errHistIdx + 1) % D_WINDOW;
+
+  float c = KP * posError + integral + KD * errRate;
   correction = (int)constrain(c, (float)-MAX_CORRECTION, (float)MAX_CORRECTION);
 
   // Left ahead (correction > 0): slow left, speed up right
@@ -731,6 +758,7 @@ p { margin: 6px 0; }
   <p>Tuning</p>
   Kp <input type="number" step="0.5" id="kp">
   Ki <input type="number" step="0.5" id="ki">
+  Kd <input type="number" step="0.1" id="kd">
   <button onclick="tune()">SET</button>
 </div>
 
@@ -750,7 +778,8 @@ function changePWM(value) {
 function tune() {
   const kp = document.getElementById('kp').value;
   const ki = document.getElementById('ki').value;
-  fetch('/tune?kp=' + kp + '&ki=' + ki);
+  const kd = document.getElementById('kd').value;
+  fetch('/tune?kp=' + kp + '&ki=' + ki + '&kd=' + kd);
 }
 
 function set(id, v) { document.getElementById(id).innerText = v; }
@@ -785,6 +814,7 @@ function updateData() {
       set('pwmValue', d.base);
       document.getElementById('kp').value = d.kp;
       document.getElementById('ki').value = d.ki;
+      document.getElementById('kd').value = d.kd;
       sliderInit = true;
     }
   })
@@ -827,13 +857,11 @@ void handleResetHeading() {
   odoLeft = 0;
   odoRight = 0;
   posError = 0;
-  integral = 0;
   server.send(200, "text/plain", "Heading reset");
 }
 
 void handleSync() {
   if (server.hasArg("on")) syncEnabled = server.arg("on") != "0";
-  integral = 0;
   server.send(200, "text/plain", syncEnabled ? "Sync on" : "Sync off");
 }
 
@@ -852,7 +880,7 @@ void handlePWM() {
 void handleTune() {
   if (server.hasArg("kp")) KP = max(0.0f, server.arg("kp").toFloat());
   if (server.hasArg("ki")) KI = max(0.0f, server.arg("ki").toFloat());
-  integral = 0;
+  if (server.hasArg("kd")) KD = max(0.0f, server.arg("kd").toFloat());
   server.send(200, "text/plain", "Tuning updated");
 }
 
@@ -880,6 +908,7 @@ void handleData() {
   json += "\"base\":" + String(basePwm) + ",";
   json += "\"kp\":" + String(KP, 2) + ",";
   json += "\"ki\":" + String(KI, 2) + ",";
+  json += "\"kd\":" + String(KD, 2) + ",";
   json += "\"sinceL\":" + String((long)(cL - startCountLeft)) + ",";
   json += "\"sinceR\":" + String((long)(cR - startCountRight)) + ",";
   json += "\"fwd\":" + String(driveForward ? "true" : "false") + ",";
@@ -1004,7 +1033,8 @@ void loop() {
     uint32_t cL, cR, tL, tR;
     readEncoders(cL, cR, tL, tR);
 
-    Serial.printf("%s%s%s pwmL=%3d pwmR=%3d  pulsesL=%4ld pulsesR=%4ld  err=%4ld corr=%3d  rpmL=%5.1f rpmR=%5.1f\n",
+    Serial.printf("trimF=%5.1f trimB=%5.1f  %s%s%s pwmL=%3d pwmR=%3d  pulsesL=%4ld pulsesR=%4ld  err=%4ld corr=%3d  rpmL=%5.1f rpmR=%5.1f\n",
+                  learnedTrim[0], learnedTrim[1],
                   braking ? "BRK" : driveForward ? "FWD" : "BWD",
                   testMode == TEST_LEFT ? " TEST-L" : testMode == TEST_RIGHT ? " TEST-R" : "",
                   sensorFault ? " FAULT" : "",
