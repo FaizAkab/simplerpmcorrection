@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="173mm" height="250mm" viewBox="-60 -110 173 250" font-family="Helvetica">
+<path d="M -55,-105 L 55,-105 L 55,-36 L 40,-36 L 40,36 L 55,36 L 55,108 L 25,108 L 25,135 L -25,135 L -25,108 L -55,108 L -55,36 L -40,36 L -40,-36 L -55,-36 Z" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-50" cy="-51.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-50" cy="-89.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="50" cy="-51.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="50" cy="-89.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-19.0" cy="-18" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="19.0" cy="-18" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-19.0" cy="58" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="19.0" cy="58" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-50" cy="91.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-50" cy="53.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="50" cy="91.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="50" cy="53.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-45.5" cy="-41" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-45.5" cy="-78" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-8.5" cy="-41" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="-8.5" cy="-78" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-19.5" y="37.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-43.5" y="37.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-19.5" y="47.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-43.5" y="47.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-15.0" y="-10.0" width="4" height="20" rx="2.0" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-14.7" y="25.0" width="3.4" height="10" rx="1.7" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="16.5" y="37.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="40.5" y="37.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="16.5" y="47.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="40.5" y="47.5" width="3" height="5" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="11.0" y="-10.0" width="4" height="20" rx="2.0" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="11.3" y="25.0" width="3.4" height="10" rx="1.7" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-32.0" y="-26.5" width="3" height="6" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="29.0" y="-26.5" width="3" height="6" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-44.5" y="69.0" width="3" height="6" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-44.5" y="89.0" width="3" height="6" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="41.5" y="69.0" width="3" height="6" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="41.5" y="89.0" width="3" height="6" rx="1.5" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="-14.0" y="120.3" width="8" height="3.4" rx="1.7" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="6.0" y="120.3" width="8" height="3.4" rx="1.7" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="-87" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="-79.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="-79.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="69.85" y="-84.15" width="30.3" height="10.3" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="-69" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="-61.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="-61.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="69.85" y="-66.15" width="30.3" height="10.3" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="-51" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="-43.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="-43.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="69.85" y="-48.15" width="30.3" height="10.3" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="-33" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="-25.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="-25.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="69.85" y="-30.15" width="30.3" height="10.3" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="-15" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="-7.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="-7.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="69.85" y="-12.15" width="30.3" height="10.3" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="3" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="11.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="11.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="69.85" y="5.85" width="30.3" height="10.3" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="21" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="29.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="29.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="39" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="47.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="47.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="57" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="65.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="65.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="75" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="83.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="83.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="93" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="101.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="101.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<rect x="62" y="111" width="46" height="16" rx="2" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="66.0" cy="119.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+<circle cx="104.0" cy="119.0" r="1.6" fill="none" stroke="#ff0000" stroke-width="0.2"/>
+</svg>
